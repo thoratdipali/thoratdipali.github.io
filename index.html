@@ -13,125 +13,6 @@
 
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- READING FIX: makes every chapter fully scrollable (no more cut-off text) and easy to read -->
-  <style>
-    /* Full-height story area so each chapter can scroll inside it */
-    #storySection { height: 100vh; height: 100dvh; }
-
-    /* Each chapter = its own scrollable page */
-    #storySection .story-slide {
-      height: 100vh !important;
-      height: 100dvh !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      box-sizing: border-box;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: flex-start !important;
-      padding-top: 78px !important;      /* space for progress bar */
-      padding-bottom: 130px !important;  /* space for Continue button */
-      scrollbar-width: thin;
-      scrollbar-color: rgba(201,167,106,.6) transparent;
-    }
-    #storySection .story-slide::-webkit-scrollbar { width: 4px; }
-    #storySection .story-slide::-webkit-scrollbar-thumb { background: rgba(201,167,106,.6); border-radius: 4px; }
-
-    #storySection .slide-photo-frame { flex-shrink: 0 !important; }
-
-    /* Caption card grows with the text instead of clipping it */
-    #storySection .slide-caption {
-      flex-shrink: 0 !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-      box-sizing: border-box;
-      padding: 22px 20px 30px !important;
-    }
-
-    #storySection .chapter-title {
-      line-height: 1.3 !important;
-      margin-bottom: 14px !important;
-    }
-
-    /* The reading text */
-    #storySection .chapter-text {
-      display: block !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-      -webkit-line-clamp: unset !important;
-      text-overflow: clip !important;
-      white-space: normal !important;
-      font-size: 17px !important;
-      line-height: 1.85 !important;
-      letter-spacing: .1px;
-      text-align: left !important;
-      word-wrap: break-word;
-    }
-    #storySection .chapter-text p {
-      margin: 0 0 1.15em !important;
-    }
-    #storySection .chapter-text p:last-child { margin-bottom: 0 !important; }
-
-    /* Important points: bold + soft golden highlighter */
-    #storySection .chapter-text b,
-    #storySection .chapter-text strong {
-      font-weight: 700 !important;
-      background: linear-gradient(transparent 58%, rgba(201,167,106,.38) 58%);
-      padding: 0 2px;
-      border-radius: 2px;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
-
-    /* Small section headings inside a chapter */
-    #storySection .chapter-text .sub-head {
-      font-weight: 700;
-      font-size: 1.08em;
-      margin: 1.6em 0 .5em !important;
-      padding-left: 10px;
-      border-left: 3px solid #C9A76A;
-    }
-    #storySection .chapter-text .sub-head b { background: none; padding: 0; }
-
-    /* Big quote / key line */
-    #storySection .chapter-text .key-line {
-      margin: 1.4em 0 !important;
-      padding: 12px 14px;
-      border-left: 3px solid #C9A76A;
-      border-radius: 0 10px 10px 0;
-      background: rgba(201,167,106,.14);
-      font-style: italic;
-    }
-    #storySection .chapter-text .key-line b { background: none; padding: 0; }
-
-    /* Dialogue box */
-    #storySection .chapter-text .dialogue {
-      margin: 1.2em 0 !important;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(201,167,106,.12);
-      border: 1px dashed rgba(201,167,106,.55);
-    }
-    #storySection .chapter-text .dialogue p { margin: 0 0 .55em !important; }
-    #storySection .chapter-text .dialogue p:last-child { margin-bottom: 0 !important; }
-
-    /* Divider between parts of a long chapter */
-    #storySection .chapter-text .divider {
-      text-align: center;
-      margin: 1.6em 0 !important;
-      color: #C9A76A;
-      letter-spacing: 8px;
-      font-size: 14px;
-    }
-
-    @media (min-width: 768px) {
-      #storySection .slide-caption { padding: 28px 36px 36px !important; }
-      #storySection .chapter-text { font-size: 18.5px !important; }
-    }
-  </style>
 </head>
 <body>
 
@@ -1021,18 +902,18 @@
   <script>
     (function () {
       function resetScroll() {
-        setTimeout(function () {
-          document.querySelectorAll('#storySection .story-slide').forEach(function (s) { s.scrollTop = 0; });
-        }, 60);
+        [60, 450, 900].forEach(function (ms) {
+          setTimeout(function () {
+            var sc = document.getElementById('slidesContainer');
+            if (sc) sc.scrollTop = 0;
+            document.querySelectorAll('#storySection .slide-caption').forEach(function (c) { c.scrollTop = 0; });
+          }, ms);
+        });
       }
       ['prevBtn', 'nextBtn'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener('click', resetScroll);
       });
-      var sc = document.getElementById('slidesContainer');
-      if (sc) {
-        sc.addEventListener('touchend', resetScroll, { passive: true });
-      }
       document.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') resetScroll();
       });
