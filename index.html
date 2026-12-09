@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>For Dipali — Something to ask you</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Photo fullscreen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&#x2715;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- LOVE STATS -->
+  <section id="loveStatsSection" class="love-stats-section hidden" aria-label="Our story in numbers">
+    <div class="love-stats-card">
+      <p class="love-stats-eyebrow">A story in numbers</p>
+      <h2 class="love-stats-title">Us, by the numbers ❤️</h2>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item"><span class="stat-number" id="statDays">0</span><span class="stat-label">Days together</span></div>
+        <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">Chapters of us</span></div>
+        <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">Question to ask</span></div>
+        <div class="stat-item"><span class="stat-number">&infin;</span><span class="stat-label">Reasons I love you</span></div>
+      </div>
+      <button class="love-stats-continue-btn" id="loveStatsContinueBtn">Open our story ✦</button>
+    </div>
+  </section>
+
+  <!-- HEARTBEAT INTERSTITIAL -->
+  <div class="heartbeat-section" id="heartbeatSection" aria-hidden="true">
+    <div class="heartbeat-heart">❤️</div>
+    <p class="heartbeat-text">There is something I need to ask you…</p>
+    <p class="heartbeat-sub">I have been waiting for this moment.</p>
+  </div>
+
+  <!-- YES BURST OVERLAY -->
+  <div class="yes-burst-overlay" id="yesBurstOverlay" aria-hidden="true">
+    <p class="yes-burst-text">She said Yes ✨</p>
+    <p class="yes-burst-sub">Forever starts right now.</p>
+  </div>
+
+  <!-- SWIPE HINT -->
+  <p class="swipe-hint" id="swipeHint" aria-hidden="true">← swipe to navigate →</p>
+
+  <!-- SECTION 0 — MOVIE OPENING -->
+  <section id="movieOpening" class="movie-opening hidden" aria-label="Opening scene">
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="letterbox letterbox-top" aria-hidden="true"></div>
+    <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+    <div class="movie-scene" id="movieScene" aria-live="polite">
+      <p class="movie-card-eyebrow" id="movieEyebrow"></p>
+      <h2 class="movie-card-line" id="movieLine"></h2>
+      <p class="movie-card-sub" id="movieSub"></p>
+    </div>
+
+    <div class="movie-begin-wrap hidden" id="movieBeginWrap">
+      <button class="movie-begin-btn" id="movieBeginBtn">Begin ✦</button>
+    </div>
+
+    <button class="movie-skip" id="movieSkip" aria-label="Skip the opening scene">Skip ⟶</button>
+  </section>
+
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <div class="cine-grade" aria-hidden="true"></div>
+
+  <div class="scene-letterbox scene-letterbox-top" id="sceneLetterboxTop" aria-hidden="true"></div>
+  <div class="scene-letterbox scene-letterbox-bottom" id="sceneLetterboxBottom" aria-hidden="true"></div>
+
+  <audio id="bgAudio" loop preload="auto">
+    <source src="song/Vaaroon%20Forever%20Mirzapur%20128%20Kbps.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Toggle music">
+    <span class="music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <div class="chapter-card-overlay hidden" id="chapterCardOverlay" aria-hidden="true">
+    <div class="chapter-card-glow" aria-hidden="true"></div>
+    <p class="chapter-card-eyebrow" id="chapterCardEyebrow"></p>
+    <h2 class="chapter-card-title" id="chapterCardTitle"></h2>
+    <p class="chapter-card-subtitle" id="chapterCardSubtitle"></p>
+  </div>
+
+  <!-- WELCOME INTRO — plays before name screen -->
+  <section id="welcomeIntro" class="welcome-intro hidden" aria-label="Welcome introduction">
+    <canvas id="welcomeParticles" aria-hidden="true"></canvas>
+    <div class="welcome-content">
+      <div class="welcome-ornament" aria-hidden="true">
+        <svg viewBox="0 0 200 20" fill="none"><line x1="0" y1="10" x2="75" y2="10" stroke="#C9A76A" stroke-width="0.8"/><path d="M85 10 Q100 2 115 10 Q100 18 85 10Z" fill="#C9A76A" opacity="0.7"/><line x1="125" y1="10" x2="200" y2="10" stroke="#C9A76A" stroke-width="0.8"/></svg>
+      </div>
+      <p class="welcome-eyebrow" id="welcomeEyebrow"></p>
+      <h1 class="welcome-headline" id="welcomeHeadline"></h1>
+      <p class="welcome-sub" id="welcomeSub"></p>
+      <div class="welcome-cta hidden" id="welcomeCta">
+        <button class="welcome-btn" id="welcomeBtn">
+          <span class="welcome-btn-text">I'm ready ✦</span>
+          <span class="btn-shimmer" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="welcome-floating-hearts" id="welcomeHearts" aria-hidden="true"></div>
+  </section>
+
+  <!-- NAME MOMENT — revealed after welcome intro -->
+  <section id="nameScreen" class="lock-screen name-screen hidden" aria-label="A little hello">
+    <div class="lock-glow-ring" aria-hidden="true"></div>
+    <div class="locket-card" id="nameCard">
+      <div class="card-ornament top" aria-hidden="true">
+        <svg viewBox="0 0 200 20" fill="none"><line x1="0" y1="10" x2="75" y2="10" stroke="#C9A76A" stroke-width="0.8"/><path d="M85 10 Q100 2 115 10 Q100 18 85 10Z" fill="#C9A76A" opacity="0.7"/><line x1="125" y1="10" x2="200" y2="10" stroke="#C9A76A" stroke-width="0.8"/></svg>
+      </div>
+      <div class="name-floating-petals" id="namePetals" aria-hidden="true"></div>
+      <div class="lock-heading-container">
+        <h1 class="lock-heading" id="nameGreeting">Wait… before I continue ❤️</h1>
+        <p class="lock-subtext">I want to know who's reading this.</p>
+      </div>
+      <div class="password-wrapper">
+        <input type="text" id="nameInput" class="password-input name-input" placeholder="Whisper it to me…" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Say hello" />
+        <button class="unlock-btn" id="nameBtn" type="button">
+          <span class="btn-text">It's me 💌</span>
+          <span class="btn-shimmer" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="lock-message" id="nameMessage" role="status" aria-live="polite"></div>
+      <div class="card-ornament bottom" aria-hidden="true">
+        <svg viewBox="0 0 200 20" fill="none"><line x1="0" y1="10" x2="75" y2="10" stroke="#C9A76A" stroke-width="0.8"/><path d="M85 10 Q100 18 115 10 Q100 2 85 10Z" fill="#C9A76A" opacity="0.7"/><line x1="125" y1="10" x2="200" y2="10" stroke="#C9A76A" stroke-width="0.8"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 — LOCK SCREEN -->
+  <section id="lockScreen" class="lock-screen hidden" aria-label="Entrance — unlock to continue">
+    <div class="lock-glow-ring" aria-hidden="true"></div>
+
+    <div class="locket-card" id="locketCard" role="main">
+      <div class="wax-seal" id="waxSeal" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#7A1F35" stroke="#C9A76A" stroke-width="2"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="#C9A76A" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Great Vibes, cursive" font-size="36" fill="#E4C896">K</text>
+          <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Cormorant Garamond, serif" font-size="9" fill="#C9A76A" letter-spacing="3">& D</text>
+          <g id="sealCracks" class="seal-cracks" opacity="0">
+            <line x1="60" y1="6" x2="48" y2="34" stroke="#FAF3E8" stroke-width="1.5"/>
+            <line x1="60" y1="6" x2="75" y2="28" stroke="#FAF3E8" stroke-width="1"/>
+            <line x1="114" y1="60" x2="85" y2="55" stroke="#FAF3E8" stroke-width="1.2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card-ornament top" aria-hidden="true">
+        <svg viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="75" y2="10" stroke="#C9A76A" stroke-width="0.8"/>
+          <path d="M85 10 Q100 2 115 10 Q100 18 85 10Z" fill="#C9A76A" opacity="0.7"/>
+          <line x1="125" y1="10" x2="200" y2="10" stroke="#C9A76A" stroke-width="0.8"/>
+        </svg>
+      </div>
+
+      <div class="lock-heading-container">
+        <h1 class="lock-heading" id="lockHeading">A Little Secret Awaits You…</h1>
+        <p class="lock-subtext" id="lockSubtext">Only someone special knows the way in.</p>
+      </div>
+
+      <div class="password-wrapper">
+        <input 
+          type="password" 
+          id="passwordInput" 
+          class="password-input" 
+          placeholder="Enter the secret code"
+          autocomplete="off"
+          aria-label="Secret password"
+        />
+        <button class="unlock-btn" id="unlockBtn" aria-label="Submit password to unlock">
+          <span class="btn-text">Unlock ✨</span>
+          <span class="btn-shimmer" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="lock-message" id="lockMessage" role="alert" aria-live="polite">
+        <span class="lock-msg-text" id="lockMsgText"></span>
+      </div>
+
+      <div class="card-ornament bottom" aria-hidden="true">
+        <svg viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="75" y2="10" stroke="#C9A76A" stroke-width="0.8"/>
+          <path d="M85 10 Q100 18 115 10 Q100 2 85 10Z" fill="#C9A76A" opacity="0.7"/>
+          <line x1="125" y1="10" x2="200" y2="10" stroke="#C9A76A" stroke-width="0.8"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="lock-success" id="lockSuccess" aria-live="assertive">
+      <div class="success-burst" aria-hidden="true">
+        <span class="burst-ring"></span>
+        <span class="burst-ring"></span>
+        <span class="burst-ring"></span>
+      </div>
+      <p class="lock-success-text">It's you <span aria-label="smiling face with hearts">🥰</span></p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — STORY (10 chapters) -->
+  <section id="storySection" class="story-section hidden" aria-label="Our story">
+
+    <div class="story-progress" aria-label="Story progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+      <p class="progress-label" id="progressLabel" aria-live="polite">Chapter 1 of 10</p>
+    </div>
+
+    <div class="slides-container" id="slidesContainer">
+
+      <!-- CHAPTER 1 -->
+      <div class="story-slide" data-chapter="1" aria-label="Chapter 1">
+        <div class="slide-photo-frame">
+          <img src="img/photo1.jpg" alt="The first meeting - February 16, 2026" class="slide-photo" loading="eager"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text>
+            </svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter I</p>
+          <h2 class="chapter-title">The First Meeting</h2>
+          <p class="chapter-text">
+          <b>16th February 2026 — The Day You Entered My Life ❤️</b>
+
+Some dates are just dates… and then there are some dates that quietly become a beautiful part of your life without u even realizing it.
+<b>16th February is one of those dates for me. ❤️</b>
+That was the day <b>a truly beautiful person entered my life — you 🫶🏻</b>
+I still remember the 1st time I actually saw u in person. It was 16th Feb, at the food court. It was me, you and Shubham, sitting across from each other. When Shubham introduced us, you smiled and spoke to me… and somehow, even that small moment stayed with me. ✨
+Before meeting you, I had already heard a lot about you from Shubham — “She is like this, she is like that…” He had told me so many things about you. But honestly, <b>hearing about someone and actually meeting them are two completely different feelings.</b>
+And when I finally met u, <b>I understood why he spoke about u the way he did.</b>
+I remember being completely lost in listening to you. There was something so natural and genuine about the way you spoke. I was just quietly taking it all in. ❤️
+And then, during our very first meeting, u said to me: <b>“Are Kunal, kiti chota aawaj aahe aaj tuza… kam kasa kartos re?”</b> 😂❤️ You probably don’t know this, but I still remember that moment.
+And what I couldn’t tell you that day was… <b>Maybe my voice wasn’t actually that low. Maybe I was just nervous because I was sitting in front of you. 🫣❤️</b>
+I was scared to even say that back then — not because I didn’t want to, but because there was a strange, respectful kind of nervousness around you. A feeling I couldn’t really explain.
+And the funniest part is… <b>On that first day, I had absolutely no idea how important you would become in my life.</b>
+I never imagined that the girl I was meeting for the first time that day would slowly become such an important part of my present life. I didn’t know that a simple introduction at a food court would eventually become a memory I would keep so close to my heart. 🥹 I didn’t know that <b>your smile, your way of talking, your simplicity, and the person you are would slowly become so special to me.</b>
+At that time, you were just a girl I had met for the first time. But today, when I look back at that day, I feel… <b>Maybe life knew something that I didn’t. ❤️</b>
+<b>Maybe that first meeting wasn’t just a meeting. Maybe it was the beginning of something I was never expecting — the beginning of ur place in my life. 🫶🏻</b>And if someone had told me that day, “Kunal, this girl is going to become this important to u,” I probably wouldn’t have believed them. But today, I can say one thing with a genuine smile…
+<b>I’m really glad that you entered my life. ❤️Someone is now a beautiful part of someone's heart.</b>And for me, honestly that person is U❤️‍🩹✨     
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 2 -->
+      <div class="story-slide" data-chapter="2" aria-label="Chapter 2">
+        <div class="slide-photo-frame">
+          <img src="img/photo2.jpg" alt="Early nervous days together" class="slide-photo" loading="eager"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter II</p>
+          <h2 class="chapter-title">The Nerves</h2>
+          <p class="chapter-text">
+            Diapli, a few days after meeting you, sometime in March, I started feeling something different. I felt like I was slowly getting attached to you, getting lost in your little things, your words, and your presence. Somewhere in my heart, I realised that I was getting more and more involved in you.
+And honestly, that feeling scared me a little. 🥹
+
+I started thinking, “Yaar, Kunal, don’t get too attached. What if you fall too deeply into this?” So, I decided to control my feelings and tried to stay away from you.
+I remember those 21 days in March when I didn’t come in front of you at all. Those days were really hard for me. I kept telling myself, “No, yaar, don’t get into all this. Stay away and control your feelings.”
+I even stopped taking your name in front of others. I thought that if I stopped talking about you, maybe I would stop thinking about you too.
+
+But honestly, my heart was much smarter than my plans! 😂❤️
+Even during those 21 days, there wasn’t a single day when your name didn’t cross my mind. Your memories, your little things, and thoughts about you kept coming back every single day. I didn’t show it to anyone, but inside, I was fighting a little battle with my own heart.
+And finally, my heart gave up on listening to me. It accepted what I had been trying so hard to deny.
+
+It was like my heart finally said, “Kunal, stop pretending now. You have started liking her, and you know it!” ❤️😂
+And from that day until today, Dipali, I honestly can’t remember a single day when I haven’t thought about you. There hasn’t been a day when I haven’t remembered you or taken your name at least once.
+
+Sometimes, I wonder how someone can become such a beautiful part of your thoughts without even realising it. You might be busy with your own life, doing your own things, while somewhere, someone is smiling just by remembering you.
+And yes, that someone is me! 🙈 
+
+Since then, there has been quite a long gap between our meetings. From 24th Sep to 02nd Nov, so many days have passed without seeing you. Only I know how I have spent these days without meeting you.
+I don’t know if you have ever noticed it, but sometimes, even a small meeting with you can make my entire day better. And when there is a long gap, I realise even more how much I miss those little moments.
+
+It’s funny, isn’t it? We don’t always realise when someone becomes important to us. There is no special announcement, no warning, and no permission taken from the heart. One day, you just realise that a particular person has quietly made a place in your heart. And somehow, that person has become you, Dipali. ❤️
+I used to think that every feeling should be expressed in words. But slowly, I started believing that some feelings are so genuine that they don’t always need to be explained.
+Sometimes, a person’s silence says something. Sometimes, the way they look at you says something. And sometimes, even their absence makes you realise what their presence means to you.
+I don’t know how much you have understood without me saying anything, but I hope you have understood at least a little. 🥹❤️
+
+I’m not writing all this to make you feel any pressure or to expect anything from you. I just wanted to share what I have genuinely felt, what went on inside my mind, and how naturally you became someone special to me.🥹
+And Dipali, if you ever wonder why I sometimes behave differently, go quiet, or struggle to say what’s in my heart, maybe this is one of the reasons.
+Sometimes, the heart has a thousand things to say, but when the person is standing right in front of you, the brain suddenly forgets how to speak! 😂❤️
+And that’s the funny part about you, Dipali. You don’t even have to do anything special. Just being you is enough to make me feel something special.
+
+Maybe I haven’t said everything perfectly, and maybe words can never explain every little feeling. But one thing is true: whatever I have written here comes straight from my heart.♥️
+Some people come into our lives and become a memory. Some become a habit. And some, without even trying, become a feeling that stays with us every single day.☺️
+For me, Dipali, you have become that beautiful feeling. 🫠✨
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 3 -->
+      <div class="story-slide" data-chapter="3" aria-label="Chapter 3">
+        <div class="slide-photo-frame">
+          <img src="img/photo3.jpg" alt="The first spark between us" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter III</p>
+          <h2 class="chapter-title">Little Moments with U That I will Never Forget ❤️</h2>
+          <p class="chapter-text">
+           <b> ⁠1. Your Smile During Our Little Conversations ❤️</b>
+            
+            Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂
+            
+            The way you reacted to that, and especially your smile, was something I loved. Even today, I can clearly picture that beautiful smile of yours in front of my eyes. It’s such a small moment, but somehow, it has stayed with me.
+            
+            <b> 2. September 24 – A Special Ganpati Visit ❤️</b>b>
+            
+            I still remember September 24, when we went to visit Ganpati together.
+            
+            You kept asking me if I was hungry, but I kept saying no. What I couldn’t tell you at that moment was that my favourite person was right there with me. How could I possibly feel hungry? 😂❤️
+            
+            But then our little conversation went something like this:
+            
+            Dipali: कुणाल, भूक लागलीये ?
+            Kunal : नाही,ग 
+            Dipali: कुणाल, हा म्हण ना. 
+            Kunal: तुझ्याकडे पाहून, हो 🫠
+            Dipali: चल पाव भाजी खाऊ, इथे छान मिळते!
+            
+            Dipali, I don’t know if you remember this little moment, but I remember it so clearly.
+            
+            The way you asked me, your reaction, your kindness, and the way you cared about such a small thing made me feel something special from within.
+            
+            For a moment, I felt like, “Yaar, she feels like someone who belongs in my life.”
+            
+            Even today, whenever I think about that moment, I smile. And honestly, I wish I could experience moments like these with you every single day.🫠🧿
+            
+            Sometimes, it is not the big things that make us happy. It’s these little moments, the small gestures, and the simple care that make someone truly special. 🫠❤️
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 4 -->
+      <div class="story-slide" data-chapter="4" aria-label="Chapter 4">
+        <div class="slide-photo-frame">
+          <img src="img/photo4.jpg" alt="Getting closer together" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter IV</p>
+          <h2 class="chapter-title">Your Smile During Our Little Conversations🤭</h2>
+          <p class="chapter-text">
+                Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂
+                The way you reacted to that, and especially your smile,🤭was something I loved.😍Even today, I can clearly picture that beautiful smile of yours in front of my eyes. It’s such a small moment, but somehow, it has stayed with me.🫠🩷
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 5 -->
+      <div class="story-slide" data-chapter="5" aria-label="Chapter 5">
+        <div class="slide-photo-frame">
+          <img src="img/photo5.jpg" alt="Navigating difficulty together" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter V</p>
+          <h2 class="chapter-title">Little Journeys That My Heart Still Remembers💗</h2>
+          <p class="chapter-text">
+            <b>First Ride With You – 19th June🏍️ </b>
+
+            Dipali, do you remember 19th June? It was the first time you sat on my bike with me.
+            
+            I came to drop you from Sai Sagar, Wakad, to your home. Honestly, that day is still so fresh in my mind. I remember thinking, “Yaar, why did these 2 kilometres pass so quickly?” 😂
+            
+            I wish that little ride had lasted a little longer. It was such a simple moment, but having you sitting behind me made it feel so special.
+            
+            Maybe for you, it was just a normal ride, but for me, it became one of those memories that I never wanted to forget.
+            
+            <b>Scooty Ride on Activa – 31st July 😂❤️</b>
+            
+            Dipali, you might remember how I used to tell you that I take extra care of myself and don’t like falling off a bike. I even asked you a couple of times, “Come on, why don’t you ride scooty?”
+            
+            And you would always say, “Arey Kunal, you don’t like falling, right? Then why are you asking me to ride?” 😂
+            
+            What I couldn’t tell you at that time was that all those conversations were not actually about you. I just wanted to see you riding and experience that little moment with you. 😂❤️
+            
+            Then came 31st July, when I finally sat behind you on the Activa.
+            
+            The moment I sat behind you, one thought came to my mind: “Yaar, I wish she would take me somewhere really far today!” 😂
+            
+            But unfortunately, my luck! You just took a small round and brought the Activa back near Swami Smarath Mandir. 😂
+            
+            Still, that short ride was so beautiful for me. I enjoyed every second of it. And honestly, I had just one little fear in my mind: “What if she suddenly applies the brakes?” 😂😂
+            
+            I had already moved a little backwards and was holding the back support tightly. I was probably more careful than I needed to be! 😂
+            
+            But jokes apart, that short ride became one of my unforgettable memories with you.
+            
+            And guess what? I kept the Activa with me for almost a month, partly because I wanted to hold on to those little memories. 😂❤️
+            
+            *Our Little Office Rides – 10–12 Times*🫠
+            
+            After that, we travelled to the office together almost 10–12 times.
+            
+            I don’t know how to explain it, but there was a completely different feeling whenever we travelled together. Even the usual journey to the office started feeling special.
+            
+            Sometimes, we don’t need expensive dates, long trips, or big plans to feel happy. Even a simple ride to the office can become someone’s favourite part of the day when the right person is sitting beside them.
+            
+            And for me, Dipali, those rides were never just about reaching the office.
+            
+            The destination was the office, but the happiness was always in travelling with you. ❤️
+          </p>
+        </div>
+      </div>
+
+<!-- ======= END OF PART 1 — paste Part 2 directly below this line ======= -->
+       <!-- CHAPTER 6 -->
+      <div class="story-slide" data-chapter="6" aria-label="Chapter 6">
+        <div class="slide-photo-frame">
+          <img src="img/photo6.jpg" alt="Becoming a team" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter VI</p>
+          <h2 class="chapter-title">The Beauty I See in Your Smile ☺️</h2>
+          <p class="chapter-text">
+           Dipali, There is something about your smile that gives me a different kind of happiness and positive feeling. Whenever I look at you, especially when you smile, everything around me feels a little more beautiful.
+
+            Your cute smile, and the way your face lights up when you laugh… I don’t know how to explain it, but you look so adorable.☺️ Sometimes, I just feel like looking at you and smiling without saying a word.🙃
+            
+            I am honestly a big fan of your smile. You look so beautiful when you smile, and I think you already know that🤭
+            
+            And you know what? Whenever you used to laugh, I loved watching you.There were so many moments when my eyes would automatically find you, and even when you were talking or laughing with others, my attention would quietly stay on your smile. 🫣😂
+            
+            Maybe you never noticed it, but sometimes I would just keep looking at you, thinking how beautifully you smile.😍
+            
+            Dipali, I genuinely feel that if everyone got someone with a smile and a positive nature like yours in their life, life would become a little easier and happier. No matter how many problems came their way, just seeing that one smile would be enough to make their day better. 🫠
+            
+            I don’t know whether you realise how special your smile is, but it has given me so many beautiful little moments that I will always carry in my heart.
+            
+            And one thing I want you to know…I will always remember that beautiful smile of yours.
+            
+            Because honestly, Dipali, your smile is one of my favourite things about you, and it’s a memory I will always keep close to my heart. ❤️
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 7 -->
+      <div class="story-slide" data-chapter="7" aria-label="Chapter 7">
+        <div class="slide-photo-frame">
+          <img src="img/photo7.jpg" alt="Adventures together" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter VII</p>
+          <h2 class="chapter-title">The Days I Couldn’t See You 😒</h2>
+          <p class="chapter-text">
+
+          From 24th September to 5th October, we didn’t get to meet. Maybe I didn’t make enough efforts to come in front of you, because I had something personal I wanted to tell you face to face.
+          
+          I don’t know where that courage came from, but I finally decided to tell you how I felt. Maybe it was because I didn’t want to keep delaying something that had been in my heart for so long.
+          
+          Those 42 days were not easy for me. Even though I couldn’t meet you in person, whenever I used to come around that place, I would remember you. I missed seeing you, talking to you, and simply having you around. But I had to control myself and give things their time.
+          
+          Finally, Shubham somehow managed to send me to you on the excuse of a parcel. 😂
+          
+          I know I was a little different that day. I couldn’t gather the courage to look directly into your eyes while talking to you. You were talking to me, but I was standing there with my head slightly down, trying to hide all those feelings inside me.
+          
+          It wasn’t because I didn’t want to look at you. Maybe I was just overwhelmed by the moment. I wanted to look at you properly, but somehow, I couldn’t.
+          
+          Later, when I reached home, I felt I had missed a beautiful moment. I wished I had been a little more confident and had enjoyed those few minutes with you.
+          
+          And there’s one more little detail I still remember. I caught a glimpse of you wearing that light pink dress with matching slippers. You looked so beautiful! I wish I had looked at you a little longer and enjoyed that moment instead of getting lost in my own thoughts. 🥹
+          
+          Maybe it was just an ordinary meeting for you, Dipali, but for me, it was a moment I had been waiting for.
+          
+          <b>Sometimes, the heart has so much to say, but when that special person stands in front of you, even the simplest words become difficult.</b>❤️
+           </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 8 -->
+      <div class="story-slide" data-chapter="8" aria-label="Chapter 8">
+        <div class="slide-photo-frame">
+          <img src="img/photo8.jpg" alt="Quiet everyday moments" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter VIII</p>
+          <h2 class="chapter-title">The Little Things That Made Me Fall for You💗</h2>
+          <p class="chapter-text">
+          
+          
+          Somewhere between our conversations, your smile, your kindness and your little gestures, I started discovering so many beautiful things about you.
+          
+          1. Your Kindness ❤️
+          
+          One of the first things I started noticing about you was your kindness. The way you care about little things and make sure people around you are comfortable is something I genuinely admire. You don’t need to do anything big to make someone feel special; sometimes, your smallest gestures say everything.
+          
+          2. Your Beautiful Nature ☺️
+          
+          I really like the kind of person you are. There is something so genuine and beautiful about your nature that makes people feel comfortable around you. The more I got to know you, the more I wanted to know about you. Your nature is one of the biggest reasons I started feeling connected to you.
+          
+          3. Your Way of Talking
+          
+          I genuinely love the way you talk. Your words, expressions, little reactions and the way you explain things make even simple conversations special. Sometimes, I don’t even need a topic to talk about; talking to you itself feels enough.
+          
+          4. Your Beautiful Smile
+          
+          Your smile is honestly one of my favourite things about you. Those little dimples on your cheeks make you look even more adorable. Whenever you smile or laugh, there’s a different kind of happiness on your face. I could watch you smile a thousand times and still never get bored.
+          
+          5. Your Little Reactions and Expressions
+          
+          Your little reactions are something I have secretly started loving. Sometimes, the way you respond to something, the expressions on your face, or the way you laugh at a small joke makes me smile too. These may be small things for you, but for me, they have become beautiful memories.
+          
+          6. Your Positive Energy
+          
+          Whenever I see you, I get a different kind of positive feeling. Your smile, your laughter and the way you carry yourself can make an ordinary day feel better. Sometimes, just seeing you happy is enough to bring a smile to my face.
+          
+          7. The Way You Make Ordinary Moments Special
+          
+          Even a simple conversation, a short ride, a little smile or a few minutes spent together become special memories for me. I never needed any big reason to feel happy around you. Your presence itself made those moments beautiful.
+                    </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 9 -->
+      <div class="story-slide" data-chapter="9" aria-label="Chapter 9">
+        <div class="slide-photo-frame">
+          <img src="img/photo9.jpg" alt="The realization" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter IX</p>
+          <h2 class="chapter-title">The Things That Made My Heart Choose You 🥹</h2>
+          <p class="chapter-text">
+
+It’s not just about how beautiful you look, Dipali. It’s about the person you are, the values you carry and the way you see life. The more I got to know you, the more I discovered little things that made me admire you.
+
+<b>The Way You Think</b>
+
+I admire the way you look at things and understand different situations. Your thoughts, opinions and the way you express yourself make me want to know you even more. I love the way your mind works, not just the way you look.😄
+
+<b>Your Care and Concern for Others</b>
+
+The way you care about people and notice even the smallest things genuinely touches my heart. A simple question like “Have you eaten?” or “How are you/Are you okay?” can mean so much. These little gestures show how beautiful your heart is.💗
+
+<b>Your Love for Your Roots and Village</b>
+
+I love how connected you are to your village, your roots and your traditions. No matter how far life takes you, never losing that connection is something I truly admire. There’s something beautiful about a person who never forgets where they come from.
+
+<b>Your Favourite Question to Me 🤭: Whenever we meet, कुणाल गावला कधी जाणार आहेस रे</b>😂♥️
+
+<b>Your Simplicity</b>
+
+Your simplicity is one of the things I find most beautiful about you. You don’t need anything extra to make yourself special; the way you naturally carry yourself is enough.
+
+*Your Respect for People*
+
+I have noticed, and even heard from your friends, how nicely you treat people and how much respect you give them. I really like this side of you, Dipali. It says a lot about the kind of person you are. ❤️
+
+<b>Your Family Values</b>
+
+Dipali, many times we have discussed regarding family and village and i noticed some of the things. The love, respect and importance you give to family are qualities I genuinely admire. I believe a beautiful life is built on understanding, respect and strong family values. These are the little things that make me see you as someone with whom I could build a happy home someday.
+
+<b>Your Understanding and Maturity</b>
+
+I have noticed how thoughtfully you look at things and how you handle situations. I really like this side of you. The way you understand things makes me admire you even more, Dipali. ❤️
+
+<b>Dipali, If I ever get the chance to call you my life partner, I would feel lucky not just because I got the girl I love, but because I got to share my entire life with a person I truly admire.</b>❤️
+          </p>
+        </div>
+      </div>
+
+      <!-- CHAPTER 10 -->
+      <div class="story-slide" data-chapter="10" aria-label="Chapter 10">
+        <div class="slide-photo-frame">
+          <img src="img/photo10.jpg" alt="Today, looking forward" class="slide-photo" loading="lazy"
+               onerror="this.classList.add('photo-placeholder')" />
+          <div class="photo-placeholder-overlay" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none"><rect x="20" y="20" width="160" height="160" rx="4" stroke="#C9A76A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#C9A76A" opacity="0.6">❤</text></svg>
+          </div>
+        </div>
+        <div class="slide-caption glass-card">
+          <p class="chapter-label">Chapter X</p>
+          <h2 class="chapter-title">Things I never had the courage to say</h2>
+          <p class="chapter-text">
+         
+
+I don’t know exactly when it started, but somewhere along the way, u became someone really special to me.
+
+When I first met u, I never thought that one day u would mean so much to me. Slowly, as I started knowing u, I began noticing the little things about u. Your smile, your way of talking, your kindness, your nature, your little reactions, and even the smallest things you probably don’t realise I notice.
+
+Day by day, I started collecting these little things about you in my heart. And without even realising it, I started liking you more and more. Eventually, my feelings became so deep that sometimes even words don’t feel enough to explain them.🥹
+
+Dipali, I really like you.♥️And today, I am saying this from the bottom of my heart. There are no games, no temporary feelings, and no hidden intentions behind these words. My feelings are genuine, my intentions are pure, and all I have for you is love and respect.
+
+I don’t know what the future holds for us, but if life gives me that chance, I would love to walk through every phase of life with you. I want to stand beside you, take care of you, make you smile, support you in your difficult days, and celebrate even the smallest happiness with you.
+
+I promise to keep trying to do everything I can to make you happy, to understand you better, and to give you the love and care you deserve. I may not be perfect, and I may not always have the right words, but my efforts and feelings will always be genuine.
+
+I don’t just want to be a part of your beautiful moments, I want to be there through the ordinary days too. Because for me, a lifetime of little moments with you would be more than enough.
+
+All I want you to know is that I like you more than I can explain, I care for you more than I can express, and if I ever get the chance, I would love to choose you, every single day.
+
+That’s all, Dipali. Nothing complicated. Just a heart full of genuine feelings for you. ❤️
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /.slides-container -->
+
+    <div class="story-nav" role="navigation" aria-label="Story navigation">
+      <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous chapter" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="nav-btn next-btn" id="nextBtn" aria-label="Next chapter / Continue the story">
+        <span>Continue the story</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="transition-seal" id="transitionSeal" aria-hidden="true">
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" fill="#7A1F35" stroke="#C9A76A" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="#C9A76A" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="24" fill="#E4C896">∞</text>
+      </svg>
+    </div>
+
+  </section><!-- /#storySection -->
+
+
+  <!-- SECTION 2.5 — JOURNAL -->
+  <section id="journalSection" class="journal-section hidden" aria-label="A page from his private journal">
+    <div class="journal-page">
+      <p class="journal-kicker">A page from his private journal</p>
+      <h2 class="journal-title">Things I never said out loud</h2>
+
+      <div class="journal-entries" id="journalEntries">
+        <p class="journal-entry">I didn't tell you this then — but I remember exactly what you were wearing.</p>
+        <p class="journal-entry">I made an excuse to stay two minutes longer that day. You never noticed. I did.</p>
+        <p class="journal-entry">I told Shubham about you within the week. That has never happened to me before.</p>
+        <p class="journal-entry">I went home telling myself it was nothing. I was wrong, almost immediately.</p>
+        <p class="journal-entry">That was the day it quietly started — even though neither of us said so out loud.</p>
+      </div>
+
+      <button class="journal-continue-btn hidden" id="journalContinueBtn">
+        Continue our story <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3 — THE PROPOSAL -->
+  <section id="proposalSection" class="proposal-section hidden" aria-label="The proposal">
+    <div class="proposal-overlay" aria-hidden="true"></div>
+    <div class="proposal-petals" id="proposalPetals" aria-hidden="true"></div>
+    <div class="proposal-content">
+      <div class="ring-svg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="30" stroke="#C9A76A" stroke-width="2" stroke-dasharray="6 3"/>
+          <circle cx="40" cy="40" r="22" stroke="#C9A76A" stroke-width="1" opacity="0.5"/>
+          <circle cx="40" cy="18" r="6" fill="#7A1F35" stroke="#C9A76A" stroke-width="1.5"/>
+          <path d="M34 18 Q40 10 46 18" stroke="#C9A76A" stroke-width="1" fill="none"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="18" fill="#C9A76A">♥</text>
+        </svg>
+      </div>
+      <div class="proposal-question-wrap" aria-label="Proposal question">
+        <p class="proposal-her-name" aria-label="Dipali,">Dipali,</p>
+        <p class="proposal-question" id="proposalQuestion" aria-label="Will you marry me?"></p>
+      </div>
+      <div class="proposal-buttons" id="proposalButtons" aria-label="Your answer">
+        <button class="answer-btn yes-btn" id="yesBtn" aria-label="Yes — I will marry you">
+          <span class="yes-text">Yes ✦</span>
+          <span class="yes-glow" aria-hidden="true"></span>
+        </button>
+        <button class="answer-btn no-btn" id="noBtn" aria-label="Not the right answer">
+          No
+        </button>
+      </div>
+      <p class="no-oops" id="noOops" aria-live="polite"></p>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4 — CELEBRATION -->
+  <section id="celebrationSection" class="celebration-section hidden" aria-label="Celebration">
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="celebration-content">
+      <div class="celeb-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 30" fill="none">
+          <line x1="0" y1="15" x2="95" y2="15" stroke="#C9A76A" stroke-width="0.8"/>
+          <path d="M100 15 Q115 5 130 15 Q115 25 100 15Z" fill="#C9A76A" opacity="0.8"/>
+          <path d="M150 15 Q165 5 180 15 Q165 25 150 15Z" fill="#C9A76A" opacity="0.8"/>
+          <line x1="185" y1="15" x2="280" y2="15" stroke="#C9A76A" stroke-width="0.8"/>
+        </svg>
+      </div>
+
+      <h1 class="celeb-headline" aria-label="She said yes">She said yes.</h1>
+
+      <div class="celeb-body" id="celebBody">
+        <p class="celeb-para">
+          From the first nervous message to a hundred quiet evenings —
+          from every chapter we lived and every one we haven't written yet —
+          thank you for being the story I never want to finish.
+        </p>
+        <p class="celeb-para">
+          You are my favourite adventure, my favourite silence,
+          my favourite reason to come home.
+          Now we get to build the rest of it, together.
+        </p>
+        <p class="celeb-para celeb-closer">
+          All my love, always.
+        </p>
+      </div>
+
+      <div class="celeb-signature-wrap" aria-label="Signed">
+        <p class="celeb-signature">Kunal</p>
+        <div class="signature-underline" aria-hidden="true"></div>
+      </div>
+
+      <div class="celeb-seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#7A1F35" stroke="#C9A76A" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#C9A76A" stroke-width="0.8" stroke-dasharray="3 2"/>
+          <text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="22" fill="#E4C896">K</text>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-family="Great Vibes,cursive" font-size="22" fill="#E4C896">D</text>
+          <line x1="38" y1="51" x2="62" y2="51" stroke="#C9A76A" stroke-width="0.8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 5 — FINAL DECISION -->
+  <section id="finalSection" class="final-section hidden" aria-label="Final decision">
+    <div class="final-content">
+      <div class="final-question-wrap">
+        <h1 class="final-question" id="finalQuestion">So… will you marry me?</h1>
+        <p class="final-subtext" id="finalSubtext">This is your moment. Take all the time you need.</p>
+      </div>
+
+      <div class="final-buttons" id="finalButtons">
+        <button class="final-btn final-yes-btn" id="finalYesBtn" aria-label="Yes">
+          <span class="final-btn-text">Yes ✨</span>
+        </button>
+        <button class="final-btn final-no-btn" id="finalNoBtn" aria-label="No">
+          <span class="final-btn-text">No</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 6 — YES RESPONSE (Video) -->
+  <section id="yesSection" class="yes-section hidden" aria-label="Yes response">
+    <div class="yes-content">
+      <div class="yes-message-wrap">
+        <h1 class="yes-heading">Forever Starts Now ❤️</h1>
+        <p class="yes-message" id="yesMessage">You've made me the happiest person alive. This is just the beginning of our forever.</p>
+      </div>
+
+      <div class="video-container">
+        <video id="proposalVideo" class="proposal-video" controls>
+          <source src="video/kunal.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="yes-signature">
+        <p class="signature-text">With all my love,</p>
+        <p class="signature-name">Kunal ❤️</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 7 — NO RESPONSE (Emotional farewell) -->
+  <section id="noSection" class="no-section hidden" aria-label="No response">
+    <div class="no-content">
+      <div class="no-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 30" fill="none">
+          <line x1="0" y1="15" x2="95" y2="15" stroke="#7A1F35" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="140" cy="15" r="4" fill="#7A1F35" opacity="0.5"/>
+          <line x1="185" y1="15" x2="280" y2="15" stroke="#7A1F35" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <h1 class="no-heading" id="noHeading">I Understand, and I Respect Your Heart</h1>
+
+      <div class="no-letter" id="noLetter"></div>
+
+      <div class="no-signature">
+        <p class="no-signature-text">With love and respect always,</p>
+        <p class="no-signature-name">— Kunal</p>
+      </div>
+
+      <div class="no-ornament-bottom" aria-hidden="true">
+        <svg viewBox="0 0 280 30" fill="none">
+          <line x1="0" y1="15" x2="95" y2="15" stroke="#7A1F35" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="140" cy="15" r="4" fill="#7A1F35" opacity="0.5"/>
+          <line x1="185" y1="15" x2="280" y2="15" stroke="#7A1F35" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Loading Enhancement -->
+  <script src="js/image-loader.js"></script>
+  
+  <!-- Enhanced Lightbox with Zoom -->
+  <script src="js/enhanced-lightbox.js"></script>
+  
+  <!-- Main Application Script -->
+  <script src="js/script-new.js"></script>
+</body>
+</html>
