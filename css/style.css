@@ -1433,22 +1433,6 @@ img.photo-placeholder + .photo-placeholder-overlay {
 @keyframes proposalBackgroundShift {
   0%, 100% { background-position: 0% 50%; }
   50%      { background-position: 100% 50%; }
-}-size: 100%; }
-}
-
-@keyframes morphGlow {
-  0%, 100% { 
-    transform: translate(0, 0) scale(1) rotate(0deg);
-    opacity: 0.6;
-  }
-  33% { 
-    transform: translate(20%, -10%) scale(1.1) rotate(120deg);
-    opacity: 0.8;
-  }
-  66% { 
-    transform: translate(-15%, 15%) scale(0.95) rotate(240deg);
-    opacity: 0.7;
-  }
 }
 
 @keyframes cardFloatIn {
@@ -4738,4 +4722,198 @@ body.night-mode .glass-card {
     background: var(--color-burgundy);
     -webkit-text-fill-color: var(--color-burgundy);
   }
+}
+
+
+/* =====================================================================
+   READING FIX — chapters never get cut off + easy reading
+   (added at the end so it overrides the older rules above)
+   ===================================================================== */
+
+/* Whole story screen = fixed to the screen height; only the chapter area scrolls */
+.story-section {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0 !important;
+  max-height: none !important;
+  justify-content: flex-start !important;
+  padding-top: 0.6rem !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+
+.story-progress { flex-shrink: 0 !important; }
+
+/* The scrolling area (phones + tablets) */
+.slides-container {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-warm) transparent;
+  padding-bottom: 1.25rem !important;
+}
+.slides-container::-webkit-scrollbar { width: 5px; }
+.slides-container::-webkit-scrollbar-thumb { background: var(--color-gold-warm); border-radius: 4px; }
+
+.story-slide {
+  max-height: none !important;
+  height: auto !important;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+/* Photo a little shorter so the words come into view sooner */
+.slide-photo-frame {
+  height: clamp(230px, 42vh, 440px) !important;
+  max-height: none !important;
+  flex-shrink: 0;
+}
+
+/* Caption card grows with the text — nothing is clipped */
+.slide-caption {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  text-align: left !important;
+  padding: 1.25rem 1.15rem 1.75rem !important;
+  background: rgba(250, 243, 232, 0.88) !important;
+}
+
+.chapter-label { text-align: left; }
+.chapter-title { line-height: 1.3 !important; margin-bottom: 1rem !important; }
+
+/* Navigation always visible at the bottom */
+.story-nav {
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+  padding: 0.7rem 0 0.9rem;
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(to top, rgba(250,243,232,0.98) 60%, rgba(250,243,232,0));
+}
+
+/* ---------- The reading text ---------- */
+.chapter-text {
+  display: block !important;
+  font-size: 1.04rem !important;
+  line-height: 1.9 !important;
+  font-weight: 400 !important;
+  color: var(--color-charcoal) !important;
+  letter-spacing: 0.1px;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  max-height: none !important;
+  word-wrap: break-word;
+}
+
+.chapter-text p { margin: 0 0 1.15em; }
+.chapter-text p:last-child { margin-bottom: 0; }
+
+/* Important points: bold + soft golden highlighter */
+.chapter-text b,
+.chapter-text strong {
+  font-weight: 700;
+  color: var(--color-burgundy-deep);
+  background: linear-gradient(transparent 58%, rgba(201,167,106,0.42) 58%);
+  padding: 0 2px;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Small headings inside a chapter */
+.chapter-text .sub-head {
+  font-family: var(--font-serif);
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.7em 0 0.55em;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--color-gold-warm);
+  color: var(--color-burgundy);
+}
+.chapter-text .sub-head:first-child { margin-top: 0; }
+.chapter-text .sub-head b { background: none; padding: 0; color: inherit; }
+
+/* Big emotional line */
+.chapter-text .key-line {
+  margin: 1.4em 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-gold-warm);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgba(201, 167, 106, 0.16);
+  font-family: var(--font-serif);
+  font-size: 1.15em;
+  font-style: italic;
+  line-height: 1.7;
+}
+.chapter-text .key-line b { background: none; padding: 0; }
+
+/* Dialogue box */
+.chapter-text .dialogue {
+  margin: 1.2em 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(201, 167, 106, 0.12);
+  border: 1px dashed rgba(201, 167, 106, 0.7);
+}
+.chapter-text .dialogue p { margin: 0 0 0.55em; }
+.chapter-text .dialogue p:last-child { margin-bottom: 0; }
+
+/* Divider between parts of a long chapter */
+.chapter-text .divider {
+  text-align: center;
+  margin: 1.6em 0;
+  color: var(--color-gold-warm);
+  letter-spacing: 0.6rem;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 600px) {
+  .slide-caption { padding: 1.6rem 1.9rem 2rem !important; }
+  .chapter-text { font-size: 1.1rem !important; }
+  .slide-photo-frame { height: clamp(300px, 48vh, 520px) !important; }
+}
+
+/* ---------- Desktop: photo left, text right (text scrolls inside its card) ---------- */
+@media (min-width: 1024px) {
+  .slides-container {
+    overflow-y: hidden !important;
+    align-items: center !important;
+    max-height: calc(100vh - 150px) !important;
+    max-height: calc(100dvh - 150px) !important;
+  }
+  .story-slide.active {
+    max-height: 100% !important;
+    align-items: center;
+  }
+  .slide-photo-frame {
+    height: clamp(380px, calc(100dvh - 190px), 780px) !important;
+  }
+  .slide-caption {
+    max-height: calc(100dvh - 190px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 1.8rem 2rem 2rem !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-warm) transparent;
+  }
+  .slide-caption::-webkit-scrollbar { width: 6px; }
+  .slide-caption::-webkit-scrollbar-thumb { background: var(--color-gold-warm); border-radius: 4px; }
+  .chapter-text { font-size: 1.15rem !important; }
+}
+
+/* ---------- Phone in landscape ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .slide-photo-frame { height: 60vh !important; }
+  .slide-caption { max-height: none !important; font-size: 0.95rem; }
 }
