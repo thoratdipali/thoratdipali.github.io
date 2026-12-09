@@ -12,6 +12,126 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- READING FIX: makes every chapter fully scrollable (no more cut-off text) and easy to read -->
+  <style>
+    /* Full-height story area so each chapter can scroll inside it */
+    #storySection { height: 100vh; height: 100dvh; }
+
+    /* Each chapter = its own scrollable page */
+    #storySection .story-slide {
+      height: 100vh !important;
+      height: 100dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      box-sizing: border-box;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      padding-top: 78px !important;      /* space for progress bar */
+      padding-bottom: 130px !important;  /* space for Continue button */
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,167,106,.6) transparent;
+    }
+    #storySection .story-slide::-webkit-scrollbar { width: 4px; }
+    #storySection .story-slide::-webkit-scrollbar-thumb { background: rgba(201,167,106,.6); border-radius: 4px; }
+
+    #storySection .slide-photo-frame { flex-shrink: 0 !important; }
+
+    /* Caption card grows with the text instead of clipping it */
+    #storySection .slide-caption {
+      flex-shrink: 0 !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-sizing: border-box;
+      padding: 22px 20px 30px !important;
+    }
+
+    #storySection .chapter-title {
+      line-height: 1.3 !important;
+      margin-bottom: 14px !important;
+    }
+
+    /* The reading text */
+    #storySection .chapter-text {
+      display: block !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      -webkit-line-clamp: unset !important;
+      text-overflow: clip !important;
+      white-space: normal !important;
+      font-size: 17px !important;
+      line-height: 1.85 !important;
+      letter-spacing: .1px;
+      text-align: left !important;
+      word-wrap: break-word;
+    }
+    #storySection .chapter-text p {
+      margin: 0 0 1.15em !important;
+    }
+    #storySection .chapter-text p:last-child { margin-bottom: 0 !important; }
+
+    /* Important points: bold + soft golden highlighter */
+    #storySection .chapter-text b,
+    #storySection .chapter-text strong {
+      font-weight: 700 !important;
+      background: linear-gradient(transparent 58%, rgba(201,167,106,.38) 58%);
+      padding: 0 2px;
+      border-radius: 2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* Small section headings inside a chapter */
+    #storySection .chapter-text .sub-head {
+      font-weight: 700;
+      font-size: 1.08em;
+      margin: 1.6em 0 .5em !important;
+      padding-left: 10px;
+      border-left: 3px solid #C9A76A;
+    }
+    #storySection .chapter-text .sub-head b { background: none; padding: 0; }
+
+    /* Big quote / key line */
+    #storySection .chapter-text .key-line {
+      margin: 1.4em 0 !important;
+      padding: 12px 14px;
+      border-left: 3px solid #C9A76A;
+      border-radius: 0 10px 10px 0;
+      background: rgba(201,167,106,.14);
+      font-style: italic;
+    }
+    #storySection .chapter-text .key-line b { background: none; padding: 0; }
+
+    /* Dialogue box */
+    #storySection .chapter-text .dialogue {
+      margin: 1.2em 0 !important;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(201,167,106,.12);
+      border: 1px dashed rgba(201,167,106,.55);
+    }
+    #storySection .chapter-text .dialogue p { margin: 0 0 .55em !important; }
+    #storySection .chapter-text .dialogue p:last-child { margin-bottom: 0 !important; }
+
+    /* Divider between parts of a long chapter */
+    #storySection .chapter-text .divider {
+      text-align: center;
+      margin: 1.6em 0 !important;
+      color: #C9A76A;
+      letter-spacing: 8px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      #storySection .slide-caption { padding: 28px 36px 36px !important; }
+      #storySection .chapter-text { font-size: 18.5px !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -239,25 +359,49 @@
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter I</p>
           <h2 class="chapter-title">The First Meeting</h2>
-          <p class="chapter-text">
-          <b>16th February 2026 — The Day You Entered My Life ❤️</b>
+          <div class="chapter-text">
+            <p class="key-line"><b>16th February 2026 — The Day You Entered My Life ❤️</b></p>
 
-Some dates are just dates… and then there are some dates that quietly become a beautiful part of your life without u even realizing it.
-<b>16th February is one of those dates for me. ❤️</b>
-That was the day <b>a truly beautiful person entered my life — you 🫶🏻</b>
-I still remember the 1st time I actually saw u in person. It was 16th Feb, at the food court. It was me, you and Shubham, sitting across from each other. When Shubham introduced us, you smiled and spoke to me… and somehow, even that small moment stayed with me. ✨
-Before meeting you, I had already heard a lot about you from Shubham — “She is like this, she is like that…” He had told me so many things about you. But honestly, <b>hearing about someone and actually meeting them are two completely different feelings.</b>
-And when I finally met u, <b>I understood why he spoke about u the way he did.</b>
-I remember being completely lost in listening to you. There was something so natural and genuine about the way you spoke. I was just quietly taking it all in. ❤️
-And then, during our very first meeting, u said to me: <b>“Are Kunal, kiti chota aawaj aahe aaj tuza… kam kasa kartos re?”</b> 😂❤️ You probably don’t know this, but I still remember that moment.
-And what I couldn’t tell you that day was… <b>Maybe my voice wasn’t actually that low. Maybe I was just nervous because I was sitting in front of you. 🫣❤️</b>
-I was scared to even say that back then — not because I didn’t want to, but because there was a strange, respectful kind of nervousness around you. A feeling I couldn’t really explain.
-And the funniest part is… <b>On that first day, I had absolutely no idea how important you would become in my life.</b>
-I never imagined that the girl I was meeting for the first time that day would slowly become such an important part of my present life. I didn’t know that a simple introduction at a food court would eventually become a memory I would keep so close to my heart. 🥹 I didn’t know that <b>your smile, your way of talking, your simplicity, and the person you are would slowly become so special to me.</b>
-At that time, you were just a girl I had met for the first time. But today, when I look back at that day, I feel… <b>Maybe life knew something that I didn’t. ❤️</b>
-<b>Maybe that first meeting wasn’t just a meeting. Maybe it was the beginning of something I was never expecting — the beginning of ur place in my life. 🫶🏻</b>And if someone had told me that day, “Kunal, this girl is going to become this important to u,” I probably wouldn’t have believed them. But today, I can say one thing with a genuine smile…
-<b>I’m really glad that you entered my life. ❤️Someone is now a beautiful part of someone's heart.</b>And for me, honestly that person is U❤️‍🩹✨     
-          </p>
+            <p>Some dates are just dates… and then there are some dates that quietly become a beautiful part of your life without u even realizing it.</p>
+
+            <p><b>16th February is one of those dates for me. ❤️</b></p>
+
+            <p>That was the day <b>a truly beautiful person entered my life — you 🫶🏻</b></p>
+
+            <p>I still remember the 1st time I actually saw u in person. It was <b>16th Feb, at the food court</b>. It was me, you and Shubham, sitting across from each other. When Shubham introduced us, you smiled and spoke to me… and somehow, even that small moment stayed with me. ✨</p>
+
+            <p>Before meeting you, I had already heard a lot about you from Shubham — “She is like this, she is like that…” He had told me so many things about you. But honestly, <b>hearing about someone and actually meeting them are two completely different feelings.</b></p>
+
+            <p>And when I finally met u, <b>I understood why he spoke about u the way he did.</b></p>
+
+            <p>I remember being completely lost in listening to you. There was something so natural and genuine about the way you spoke. I was just quietly taking it all in. ❤️</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>And then, during our very first meeting, u said to me:</p>
+
+            <p class="key-line"><b>“Are Kunal, kiti chota aawaj aahe aaj tuza… kam kasa kartos re?”</b> 😂❤️</p>
+
+            <p>You probably don’t know this, but I still remember that moment.</p>
+
+            <p>And what I couldn’t tell you that day was… <b>Maybe my voice wasn’t actually that low. Maybe I was just nervous because I was sitting in front of you. 🫣❤️</b></p>
+
+            <p>I was scared to even say that back then — not because I didn’t want to, but because there was a strange, respectful kind of nervousness around you. A feeling I couldn’t really explain.</p>
+
+            <p>And the funniest part is… <b>On that first day, I had absolutely no idea how important you would become in my life.</b></p>
+
+            <p>I never imagined that the girl I was meeting for the first time that day would slowly become such an important part of my present life. I didn’t know that a simple introduction at a food court would eventually become a memory I would keep so close to my heart. 🥹 I didn’t know that <b>your smile, your way of talking, your simplicity, and the person you are would slowly become so special to me.</b></p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>At that time, you were just a girl I had met for the first time. But today, when I look back at that day, I feel… <b>Maybe life knew something that I didn’t. ❤️</b></p>
+
+            <p><b>Maybe that first meeting wasn’t just a meeting. Maybe it was the beginning of something I was never expecting — the beginning of ur place in my life. 🫶🏻</b></p>
+
+            <p>And if someone had told me that day, “Kunal, this girl is going to become this important to u,” I probably wouldn’t have believed them. But today, I can say one thing with a genuine smile…</p>
+
+            <p class="key-line"><b>I’m really glad that you entered my life. ❤️</b><br>Someone is now a beautiful part of someone's heart. And for me, honestly that person is <b>U</b> ❤️‍🩹✨</p>
+          </div>
         </div>
       </div>
 
@@ -273,41 +417,61 @@ At that time, you were just a girl I had met for the first time. But today, when
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter II</p>
           <h2 class="chapter-title">The Nerves</h2>
-          <p class="chapter-text">
-            Diapli, a few days after meeting you, sometime in March, I started feeling something different. I felt like I was slowly getting attached to you, getting lost in your little things, your words, and your presence. Somewhere in my heart, I realised that I was getting more and more involved in you.
-And honestly, that feeling scared me a little. 🥹
+          <div class="chapter-text">
+            <p>Diapli, a few days after meeting you, sometime in March, I started feeling something different. I felt like <b>I was slowly getting attached to you</b>, getting lost in your little things, your words, and your presence. Somewhere in my heart, I realised that I was getting more and more involved in you.</p>
 
-I started thinking, “Yaar, Kunal, don’t get too attached. What if you fall too deeply into this?” So, I decided to control my feelings and tried to stay away from you.
-I remember those 21 days in March when I didn’t come in front of you at all. Those days were really hard for me. I kept telling myself, “No, yaar, don’t get into all this. Stay away and control your feelings.”
-I even stopped taking your name in front of others. I thought that if I stopped talking about you, maybe I would stop thinking about you too.
+            <p>And honestly, that feeling scared me a little. 🥹</p>
 
-But honestly, my heart was much smarter than my plans! 😂❤️
-Even during those 21 days, there wasn’t a single day when your name didn’t cross my mind. Your memories, your little things, and thoughts about you kept coming back every single day. I didn’t show it to anyone, but inside, I was fighting a little battle with my own heart.
-And finally, my heart gave up on listening to me. It accepted what I had been trying so hard to deny.
+            <p>I started thinking, “Yaar, Kunal, don’t get too attached. What if you fall too deeply into this?” So, I decided to control my feelings and tried to stay away from you.</p>
 
-It was like my heart finally said, “Kunal, stop pretending now. You have started liking her, and you know it!” ❤️😂
-And from that day until today, Dipali, I honestly can’t remember a single day when I haven’t thought about you. There hasn’t been a day when I haven’t remembered you or taken your name at least once.
+            <p>I remember <b>those 21 days in March when I didn’t come in front of you at all.</b> Those days were really hard for me. I kept telling myself, “No, yaar, don’t get into all this. Stay away and control your feelings.”</p>
 
-Sometimes, I wonder how someone can become such a beautiful part of your thoughts without even realising it. You might be busy with your own life, doing your own things, while somewhere, someone is smiling just by remembering you.
-And yes, that someone is me! 🙈 
+            <p>I even stopped taking your name in front of others. I thought that if I stopped talking about you, maybe I would stop thinking about you too.</p>
 
-Since then, there has been quite a long gap between our meetings. From 24th Sep to 02nd Nov, so many days have passed without seeing you. Only I know how I have spent these days without meeting you.
-I don’t know if you have ever noticed it, but sometimes, even a small meeting with you can make my entire day better. And when there is a long gap, I realise even more how much I miss those little moments.
+            <p class="key-line">But honestly, <b>my heart was much smarter than my plans!</b> 😂❤️</p>
 
-It’s funny, isn’t it? We don’t always realise when someone becomes important to us. There is no special announcement, no warning, and no permission taken from the heart. One day, you just realise that a particular person has quietly made a place in your heart. And somehow, that person has become you, Dipali. ❤️
-I used to think that every feeling should be expressed in words. But slowly, I started believing that some feelings are so genuine that they don’t always need to be explained.
-Sometimes, a person’s silence says something. Sometimes, the way they look at you says something. And sometimes, even their absence makes you realise what their presence means to you.
-I don’t know how much you have understood without me saying anything, but I hope you have understood at least a little. 🥹❤️
+            <p>Even during those 21 days, there wasn’t a single day when your name didn’t cross my mind. Your memories, your little things, and thoughts about you kept coming back every single day. I didn’t show it to anyone, but inside, I was fighting a little battle with my own heart.</p>
 
-I’m not writing all this to make you feel any pressure or to expect anything from you. I just wanted to share what I have genuinely felt, what went on inside my mind, and how naturally you became someone special to me.🥹
-And Dipali, if you ever wonder why I sometimes behave differently, go quiet, or struggle to say what’s in my heart, maybe this is one of the reasons.
-Sometimes, the heart has a thousand things to say, but when the person is standing right in front of you, the brain suddenly forgets how to speak! 😂❤️
-And that’s the funny part about you, Dipali. You don’t even have to do anything special. Just being you is enough to make me feel something special.
+            <p>And finally, my heart gave up on listening to me. It accepted what I had been trying so hard to deny.</p>
 
-Maybe I haven’t said everything perfectly, and maybe words can never explain every little feeling. But one thing is true: whatever I have written here comes straight from my heart.♥️
-Some people come into our lives and become a memory. Some become a habit. And some, without even trying, become a feeling that stays with us every single day.☺️
-For me, Dipali, you have become that beautiful feeling. 🫠✨
-          </p>
+            <p>It was like my heart finally said, <b>“Kunal, stop pretending now. You have started liking her, and you know it!”</b> ❤️😂</p>
+
+            <p>And from that day until today, Dipali, <b>I honestly can’t remember a single day when I haven’t thought about you.</b> There hasn’t been a day when I haven’t remembered you or taken your name at least once.</p>
+
+            <p>Sometimes, I wonder how someone can become such a beautiful part of your thoughts without even realising it. You might be busy with your own life, doing your own things, while somewhere, someone is smiling just by remembering you.</p>
+
+            <p>And yes, that someone is me! 🙈</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>Since then, there has been quite a long gap between our meetings. <b>From 24th Sep to 02nd Nov</b>, so many days have passed without seeing you. Only I know how I have spent these days without meeting you.</p>
+
+            <p>I don’t know if you have ever noticed it, but <b>sometimes, even a small meeting with you can make my entire day better.</b> And when there is a long gap, I realise even more how much I miss those little moments.</p>
+
+            <p>It’s funny, isn’t it? We don’t always realise when someone becomes important to us. There is no special announcement, no warning, and no permission taken from the heart. One day, you just realise that a particular person has quietly made a place in your heart. And somehow, that person has become you, Dipali. ❤️</p>
+
+            <p>I used to think that every feeling should be expressed in words. But slowly, I started believing that some feelings are so genuine that they don’t always need to be explained.</p>
+
+            <p>Sometimes, a person’s silence says something. Sometimes, the way they look at you says something. And sometimes, even their absence makes you realise what their presence means to you.</p>
+
+            <p>I don’t know how much you have understood without me saying anything, but I hope you have understood at least a little. 🥹❤️</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>I’m not writing all this to make you feel any pressure or to expect anything from you. I just wanted to share what I have genuinely felt, what went on inside my mind, and how naturally you became someone special to me. 🥹</p>
+
+            <p>And Dipali, if you ever wonder why I sometimes behave differently, go quiet, or struggle to say what’s in my heart, maybe this is one of the reasons.</p>
+
+            <p>Sometimes, the heart has a thousand things to say, but when the person is standing right in front of you, <b>the brain suddenly forgets how to speak!</b> 😂❤️</p>
+
+            <p>And that’s the funny part about you, Dipali. <b>You don’t even have to do anything special. Just being you is enough to make me feel something special.</b></p>
+
+            <p>Maybe I haven’t said everything perfectly, and maybe words can never explain every little feeling. But one thing is true: <b>whatever I have written here comes straight from my heart.</b> ♥️</p>
+
+            <p>Some people come into our lives and become a memory. Some become a habit. And some, without even trying, become a feeling that stays with us every single day. ☺️</p>
+
+            <p class="key-line"><b>For me, Dipali, you have become that beautiful feeling.</b> 🫠✨</p>
+          </div>
         </div>
       </div>
 
@@ -323,37 +487,41 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter III</p>
           <h2 class="chapter-title">Little Moments with U That I will Never Forget ❤️</h2>
-          <p class="chapter-text">
-           <b> ⁠1. Your Smile During Our Little Conversations ❤️</b>
-            
-            Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂
-            
-            The way you reacted to that, and especially your smile, was something I loved. Even today, I can clearly picture that beautiful smile of yours in front of my eyes. It’s such a small moment, but somehow, it has stayed with me.
-            
-            <b> 2. September 24 – A Special Ganpati Visit ❤️</b>b>
-            
-            I still remember September 24, when we went to visit Ganpati together.
-            
-            You kept asking me if I was hungry, but I kept saying no. What I couldn’t tell you at that moment was that my favourite person was right there with me. How could I possibly feel hungry? 😂❤️
-            
-            But then our little conversation went something like this:
-            
-            Dipali: कुणाल, भूक लागलीये ?
-            Kunal : नाही,ग 
-            Dipali: कुणाल, हा म्हण ना. 
-            Kunal: तुझ्याकडे पाहून, हो 🫠
-            Dipali: चल पाव भाजी खाऊ, इथे छान मिळते!
-            
-            Dipali, I don’t know if you remember this little moment, but I remember it so clearly.
-            
-            The way you asked me, your reaction, your kindness, and the way you cared about such a small thing made me feel something special from within.
-            
-            For a moment, I felt like, “Yaar, she feels like someone who belongs in my life.”
-            
-            Even today, whenever I think about that moment, I smile. And honestly, I wish I could experience moments like these with you every single day.🫠🧿
-            
-            Sometimes, it is not the big things that make us happy. It’s these little moments, the small gestures, and the simple care that make someone truly special. 🫠❤️
-          </p>
+          <div class="chapter-text">
+            <p class="sub-head"><b>1. Your Smile During Our Little Conversations ❤️</b></p>
+
+            <p>Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂</p>
+
+            <p>The way you reacted to that, and especially <b>your smile</b>, was something I loved. Even today, I can clearly picture that beautiful smile of yours in front of my eyes. It’s such a small moment, but somehow, it has stayed with me.</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p class="sub-head"><b>2. September 24 – A Special Ganpati Visit ❤️</b></p>
+
+            <p>I still remember <b>September 24, when we went to visit Ganpati together.</b></p>
+
+            <p>You kept asking me if I was hungry, but I kept saying no. What I couldn’t tell you at that moment was that <b>my favourite person was right there with me</b>. How could I possibly feel hungry? 😂❤️</p>
+
+            <p>But then our little conversation went something like this:</p>
+
+            <div class="dialogue">
+              <p><b>Dipali:</b> कुणाल, भूक लागलीये ?</p>
+              <p><b>Kunal:</b> नाही,ग</p>
+              <p><b>Dipali:</b> कुणाल, हा म्हण ना.</p>
+              <p><b>Kunal:</b> तुझ्याकडे पाहून, हो 🫠</p>
+              <p><b>Dipali:</b> चल पाव भाजी खाऊ, इथे छान मिळते!</p>
+            </div>
+
+            <p>Dipali, I don’t know if you remember this little moment, but I remember it so clearly.</p>
+
+            <p>The way you asked me, your reaction, your kindness, and the way you cared about such a small thing made me feel something special from within.</p>
+
+            <p class="key-line">For a moment, I felt like, <b>“Yaar, she feels like someone who belongs in my life.”</b></p>
+
+            <p>Even today, whenever I think about that moment, I smile. And honestly, <b>I wish I could experience moments like these with you every single day.</b> 🫠🧿</p>
+
+            <p>Sometimes, it is not the big things that make us happy. <b>It’s these little moments, the small gestures, and the simple care that make someone truly special.</b> 🫠❤️</p>
+          </div>
         </div>
       </div>
 
@@ -369,10 +537,13 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter IV</p>
           <h2 class="chapter-title">Your Smile During Our Little Conversations🤭</h2>
-          <p class="chapter-text">
-                Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂
-                The way you reacted to that, and especially your smile,🤭was something I loved.😍Even today, I can clearly picture that beautiful smile of yours in front of my eyes. It’s such a small moment, but somehow, it has stayed with me.🫠🩷
-          </p>
+          <div class="chapter-text">
+            <p>Sometimes, when we were talking, you would ask me something, and I would simply nod my head, saying yes. Then, a moment later, I would shake my head and say no. 😂</p>
+
+            <p>The way you reacted to that, and especially <b>your smile</b> 🤭 was something I loved. 😍</p>
+
+            <p class="key-line">Even today, <b>I can clearly picture that beautiful smile of yours in front of my eyes.</b> It’s such a small moment, but somehow, it has stayed with me. 🫠🩷</p>
+          </div>
         </div>
       </div>
 
@@ -388,56 +559,59 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter V</p>
           <h2 class="chapter-title">Little Journeys That My Heart Still Remembers💗</h2>
-          <p class="chapter-text">
-            <b>First Ride With You – 19th June🏍️ </b>
+          <div class="chapter-text">
+            <p class="sub-head"><b>First Ride With You – 19th June 🏍️</b></p>
 
-            Dipali, do you remember 19th June? It was the first time you sat on my bike with me.
-            
-            I came to drop you from Sai Sagar, Wakad, to your home. Honestly, that day is still so fresh in my mind. I remember thinking, “Yaar, why did these 2 kilometres pass so quickly?” 😂
-            
-            I wish that little ride had lasted a little longer. It was such a simple moment, but having you sitting behind me made it feel so special.
-            
-            Maybe for you, it was just a normal ride, but for me, it became one of those memories that I never wanted to forget.
-            
-            <b>Scooty Ride on Activa – 31st July 😂❤️</b>
-            
-            Dipali, you might remember how I used to tell you that I take extra care of myself and don’t like falling off a bike. I even asked you a couple of times, “Come on, why don’t you ride scooty?”
-            
-            And you would always say, “Arey Kunal, you don’t like falling, right? Then why are you asking me to ride?” 😂
-            
-            What I couldn’t tell you at that time was that all those conversations were not actually about you. I just wanted to see you riding and experience that little moment with you. 😂❤️
-            
-            Then came 31st July, when I finally sat behind you on the Activa.
-            
-            The moment I sat behind you, one thought came to my mind: “Yaar, I wish she would take me somewhere really far today!” 😂
-            
-            But unfortunately, my luck! You just took a small round and brought the Activa back near Swami Smarath Mandir. 😂
-            
-            Still, that short ride was so beautiful for me. I enjoyed every second of it. And honestly, I had just one little fear in my mind: “What if she suddenly applies the brakes?” 😂😂
-            
-            I had already moved a little backwards and was holding the back support tightly. I was probably more careful than I needed to be! 😂
-            
-            But jokes apart, that short ride became one of my unforgettable memories with you.
-            
-            And guess what? I kept the Activa with me for almost a month, partly because I wanted to hold on to those little memories. 😂❤️
-            
-            *Our Little Office Rides – 10–12 Times*🫠
-            
-            After that, we travelled to the office together almost 10–12 times.
-            
-            I don’t know how to explain it, but there was a completely different feeling whenever we travelled together. Even the usual journey to the office started feeling special.
-            
-            Sometimes, we don’t need expensive dates, long trips, or big plans to feel happy. Even a simple ride to the office can become someone’s favourite part of the day when the right person is sitting beside them.
-            
-            And for me, Dipali, those rides were never just about reaching the office.
-            
-            The destination was the office, but the happiness was always in travelling with you. ❤️
-          </p>
+            <p>Dipali, do you remember 19th June? It was <b>the first time you sat on my bike with me.</b></p>
+
+            <p>I came to drop you from Sai Sagar, Wakad, to your home. Honestly, that day is still so fresh in my mind. I remember thinking, <b>“Yaar, why did these 2 kilometres pass so quickly?”</b> 😂</p>
+
+            <p>I wish that little ride had lasted a little longer. It was such a simple moment, but having you sitting behind me made it feel so special.</p>
+
+            <p>Maybe for you, it was just a normal ride, but for me, it became one of those memories that I never wanted to forget.</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p class="sub-head"><b>Scooty Ride on Activa – 31st July 😂❤️</b></p>
+
+            <p>Dipali, you might remember how I used to tell you that I take extra care of myself and don’t like falling off a bike. I even asked you a couple of times, “Come on, why don’t you ride scooty?”</p>
+
+            <p>And you would always say, “Arey Kunal, you don’t like falling, right? Then why are you asking me to ride?” 😂</p>
+
+            <p>What I couldn’t tell you at that time was that all those conversations were not actually about you. <b>I just wanted to see you riding and experience that little moment with you.</b> 😂❤️</p>
+
+            <p>Then came <b>31st July</b>, when I finally sat behind you on the Activa.</p>
+
+            <p>The moment I sat behind you, one thought came to my mind: <b>“Yaar, I wish she would take me somewhere really far today!”</b> 😂</p>
+
+            <p>But unfortunately, my luck! You just took a small round and brought the Activa back near Swami Smarath Mandir. 😂</p>
+
+            <p>Still, that short ride was so beautiful for me. I enjoyed every second of it. And honestly, I had just one little fear in my mind: “What if she suddenly applies the brakes?” 😂😂</p>
+
+            <p>I had already moved a little backwards and was holding the back support tightly. I was probably more careful than I needed to be! 😂</p>
+
+            <p>But jokes apart, <b>that short ride became one of my unforgettable memories with you.</b></p>
+
+            <p>And guess what? I kept the Activa with me for almost a month, partly because I wanted to hold on to those little memories. 😂❤️</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p class="sub-head"><b>Our Little Office Rides – 10–12 Times 🫠</b></p>
+
+            <p>After that, we travelled to the office together <b>almost 10–12 times.</b></p>
+
+            <p>I don’t know how to explain it, but there was a completely different feeling whenever we travelled together. Even the usual journey to the office started feeling special.</p>
+
+            <p>Sometimes, we don’t need expensive dates, long trips, or big plans to feel happy. Even a simple ride to the office can become someone’s favourite part of the day when the right person is sitting beside them.</p>
+
+            <p>And for me, Dipali, those rides were never just about reaching the office.</p>
+
+            <p class="key-line"><b>The destination was the office, but the happiness was always in travelling with you.</b> ❤️</p>
+          </div>
         </div>
       </div>
 
-<!-- ======= END OF PART 1 — paste Part 2 directly below this line ======= -->
-       <!-- CHAPTER 6 -->
+      <!-- CHAPTER 6 -->
       <div class="story-slide" data-chapter="6" aria-label="Chapter 6">
         <div class="slide-photo-frame">
           <img src="img/photo6.jpg" alt="Becoming a team" class="slide-photo" loading="lazy"
@@ -449,25 +623,27 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter VI</p>
           <h2 class="chapter-title">The Beauty I See in Your Smile ☺️</h2>
-          <p class="chapter-text">
-           Dipali, There is something about your smile that gives me a different kind of happiness and positive feeling. Whenever I look at you, especially when you smile, everything around me feels a little more beautiful.
+          <div class="chapter-text">
+            <p>Dipali, there is something about <b>your smile</b> that gives me a different kind of happiness and positive feeling. Whenever I look at you, especially when you smile, <b>everything around me feels a little more beautiful.</b></p>
 
-            Your cute smile, and the way your face lights up when you laugh… I don’t know how to explain it, but you look so adorable.☺️ Sometimes, I just feel like looking at you and smiling without saying a word.🙃
-            
-            I am honestly a big fan of your smile. You look so beautiful when you smile, and I think you already know that🤭
-            
-            And you know what? Whenever you used to laugh, I loved watching you.There were so many moments when my eyes would automatically find you, and even when you were talking or laughing with others, my attention would quietly stay on your smile. 🫣😂
-            
-            Maybe you never noticed it, but sometimes I would just keep looking at you, thinking how beautifully you smile.😍
-            
-            Dipali, I genuinely feel that if everyone got someone with a smile and a positive nature like yours in their life, life would become a little easier and happier. No matter how many problems came their way, just seeing that one smile would be enough to make their day better. 🫠
-            
-            I don’t know whether you realise how special your smile is, but it has given me so many beautiful little moments that I will always carry in my heart.
-            
-            And one thing I want you to know…I will always remember that beautiful smile of yours.
-            
-            Because honestly, Dipali, your smile is one of my favourite things about you, and it’s a memory I will always keep close to my heart. ❤️
-          </p>
+            <p>Your cute smile, and the way your face lights up when you laugh… I don’t know how to explain it, but you look so adorable. ☺️ Sometimes, I just feel like looking at you and smiling without saying a word. 🙃</p>
+
+            <p>I am honestly <b>a big fan of your smile.</b> You look so beautiful when you smile, and I think you already know that 🤭</p>
+
+            <p>And you know what? Whenever you used to laugh, I loved watching you. There were so many moments when my eyes would automatically find you, and even when you were talking or laughing with others, my attention would quietly stay on your smile. 🫣😂</p>
+
+            <p>Maybe you never noticed it, but sometimes I would just keep looking at you, thinking how beautifully you smile. 😍</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>Dipali, I genuinely feel that if everyone got someone with a smile and a positive nature like yours in their life, life would become a little easier and happier. <b>No matter how many problems came their way, just seeing that one smile would be enough to make their day better.</b> 🫠</p>
+
+            <p>I don’t know whether you realise how special your smile is, but it has given me so many beautiful little moments that I will always carry in my heart.</p>
+
+            <p>And one thing I want you to know… <b>I will always remember that beautiful smile of yours.</b></p>
+
+            <p class="key-line">Because honestly, Dipali, <b>your smile is one of my favourite things about you</b>, and it’s a memory I will always keep close to my heart. ❤️</p>
+          </div>
         </div>
       </div>
 
@@ -483,28 +659,29 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter VII</p>
           <h2 class="chapter-title">The Days I Couldn’t See You 😒</h2>
-          <p class="chapter-text">
+          <div class="chapter-text">
+            <p><b>From 24th September to 5th October, we didn’t get to meet.</b> Maybe I didn’t make enough efforts to come in front of you, because I had something personal I wanted to tell you face to face.</p>
 
-          From 24th September to 5th October, we didn’t get to meet. Maybe I didn’t make enough efforts to come in front of you, because I had something personal I wanted to tell you face to face.
-          
-          I don’t know where that courage came from, but I finally decided to tell you how I felt. Maybe it was because I didn’t want to keep delaying something that had been in my heart for so long.
-          
-          Those 42 days were not easy for me. Even though I couldn’t meet you in person, whenever I used to come around that place, I would remember you. I missed seeing you, talking to you, and simply having you around. But I had to control myself and give things their time.
-          
-          Finally, Shubham somehow managed to send me to you on the excuse of a parcel. 😂
-          
-          I know I was a little different that day. I couldn’t gather the courage to look directly into your eyes while talking to you. You were talking to me, but I was standing there with my head slightly down, trying to hide all those feelings inside me.
-          
-          It wasn’t because I didn’t want to look at you. Maybe I was just overwhelmed by the moment. I wanted to look at you properly, but somehow, I couldn’t.
-          
-          Later, when I reached home, I felt I had missed a beautiful moment. I wished I had been a little more confident and had enjoyed those few minutes with you.
-          
-          And there’s one more little detail I still remember. I caught a glimpse of you wearing that light pink dress with matching slippers. You looked so beautiful! I wish I had looked at you a little longer and enjoyed that moment instead of getting lost in my own thoughts. 🥹
-          
-          Maybe it was just an ordinary meeting for you, Dipali, but for me, it was a moment I had been waiting for.
-          
-          <b>Sometimes, the heart has so much to say, but when that special person stands in front of you, even the simplest words become difficult.</b>❤️
-           </p>
+            <p>I don’t know where that courage came from, but <b>I finally decided to tell you how I felt.</b> Maybe it was because I didn’t want to keep delaying something that had been in my heart for so long.</p>
+
+            <p>Those <b>42 days</b> were not easy for me. Even though I couldn’t meet you in person, whenever I used to come around that place, I would remember you. I missed seeing you, talking to you, and simply having you around. But I had to control myself and give things their time.</p>
+
+            <p>Finally, Shubham somehow managed to send me to you on the excuse of a parcel. 😂</p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>I know I was a little different that day. I couldn’t gather the courage to look directly into your eyes while talking to you. You were talking to me, but I was standing there with my head slightly down, trying to hide all those feelings inside me.</p>
+
+            <p>It wasn’t because I didn’t want to look at you. Maybe I was just overwhelmed by the moment. I wanted to look at you properly, but somehow, I couldn’t.</p>
+
+            <p>Later, when I reached home, I felt I had missed a beautiful moment. I wished I had been a little more confident and had enjoyed those few minutes with you.</p>
+
+            <p>And there’s one more little detail I still remember. I caught a glimpse of you wearing <b>that light pink dress with matching slippers.</b> You looked so beautiful! I wish I had looked at you a little longer and enjoyed that moment instead of getting lost in my own thoughts. 🥹</p>
+
+            <p>Maybe it was just an ordinary meeting for you, Dipali, but <b>for me, it was a moment I had been waiting for.</b></p>
+
+            <p class="key-line"><b>Sometimes, the heart has so much to say, but when that special person stands in front of you, even the simplest words become difficult.</b> ❤️</p>
+          </div>
         </div>
       </div>
 
@@ -520,39 +697,30 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter VIII</p>
           <h2 class="chapter-title">The Little Things That Made Me Fall for You💗</h2>
-          <p class="chapter-text">
-          
-          
-          Somewhere between our conversations, your smile, your kindness and your little gestures, I started discovering so many beautiful things about you.
-          
-          1. Your Kindness ❤️
-          
-          One of the first things I started noticing about you was your kindness. The way you care about little things and make sure people around you are comfortable is something I genuinely admire. You don’t need to do anything big to make someone feel special; sometimes, your smallest gestures say everything.
-          
-          2. Your Beautiful Nature ☺️
-          
-          I really like the kind of person you are. There is something so genuine and beautiful about your nature that makes people feel comfortable around you. The more I got to know you, the more I wanted to know about you. Your nature is one of the biggest reasons I started feeling connected to you.
-          
-          3. Your Way of Talking
-          
-          I genuinely love the way you talk. Your words, expressions, little reactions and the way you explain things make even simple conversations special. Sometimes, I don’t even need a topic to talk about; talking to you itself feels enough.
-          
-          4. Your Beautiful Smile
-          
-          Your smile is honestly one of my favourite things about you. Those little dimples on your cheeks make you look even more adorable. Whenever you smile or laugh, there’s a different kind of happiness on your face. I could watch you smile a thousand times and still never get bored.
-          
-          5. Your Little Reactions and Expressions
-          
-          Your little reactions are something I have secretly started loving. Sometimes, the way you respond to something, the expressions on your face, or the way you laugh at a small joke makes me smile too. These may be small things for you, but for me, they have become beautiful memories.
-          
-          6. Your Positive Energy
-          
-          Whenever I see you, I get a different kind of positive feeling. Your smile, your laughter and the way you carry yourself can make an ordinary day feel better. Sometimes, just seeing you happy is enough to bring a smile to my face.
-          
-          7. The Way You Make Ordinary Moments Special
-          
-          Even a simple conversation, a short ride, a little smile or a few minutes spent together become special memories for me. I never needed any big reason to feel happy around you. Your presence itself made those moments beautiful.
-                    </p>
+          <div class="chapter-text">
+            <p>Somewhere between our conversations, your smile, your kindness and your little gestures, I started discovering so many beautiful things about you.</p>
+
+            <p class="sub-head"><b>1. Your Kindness ❤️</b></p>
+            <p>One of the first things I started noticing about you was your kindness. The way you care about little things and make sure people around you are comfortable is something I genuinely admire. <b>You don’t need to do anything big to make someone feel special; sometimes, your smallest gestures say everything.</b></p>
+
+            <p class="sub-head"><b>2. Your Beautiful Nature ☺️</b></p>
+            <p>I really like the kind of person you are. There is something so genuine and beautiful about your nature that makes people feel comfortable around you. The more I got to know you, the more I wanted to know about you. <b>Your nature is one of the biggest reasons I started feeling connected to you.</b></p>
+
+            <p class="sub-head"><b>3. Your Way of Talking</b></p>
+            <p>I genuinely love the way you talk. Your words, expressions, little reactions and the way you explain things make even simple conversations special. <b>Sometimes, I don’t even need a topic to talk about; talking to you itself feels enough.</b></p>
+
+            <p class="sub-head"><b>4. Your Beautiful Smile</b></p>
+            <p>Your smile is honestly one of my favourite things about you. Those <b>little dimples on your cheeks</b> make you look even more adorable. Whenever you smile or laugh, there’s a different kind of happiness on your face. <b>I could watch you smile a thousand times and still never get bored.</b></p>
+
+            <p class="sub-head"><b>5. Your Little Reactions and Expressions</b></p>
+            <p>Your little reactions are something I have secretly started loving. Sometimes, the way you respond to something, the expressions on your face, or the way you laugh at a small joke makes me smile too. These may be small things for you, but <b>for me, they have become beautiful memories.</b></p>
+
+            <p class="sub-head"><b>6. Your Positive Energy</b></p>
+            <p>Whenever I see you, I get a different kind of positive feeling. Your smile, your laughter and the way you carry yourself can make an ordinary day feel better. <b>Sometimes, just seeing you happy is enough to bring a smile to my face.</b></p>
+
+            <p class="sub-head"><b>7. The Way You Make Ordinary Moments Special</b></p>
+            <p>Even a simple conversation, a short ride, a little smile or a few minutes spent together become special memories for me. <b>I never needed any big reason to feel happy around you. Your presence itself made those moments beautiful.</b></p>
+          </div>
         </div>
       </div>
 
@@ -568,42 +736,37 @@ For me, Dipali, you have become that beautiful feeling. 🫠✨
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter IX</p>
           <h2 class="chapter-title">The Things That Made My Heart Choose You 🥹</h2>
-          <p class="chapter-text">
+          <div class="chapter-text">
+            <p class="key-line">It’s not just about how beautiful you look, Dipali. <b>It’s about the person you are, the values you carry and the way you see life.</b> The more I got to know you, the more I discovered little things that made me admire you.</p>
 
-It’s not just about how beautiful you look, Dipali. It’s about the person you are, the values you carry and the way you see life. The more I got to know you, the more I discovered little things that made me admire you.
+            <p class="sub-head"><b>The Way You Think</b></p>
+            <p>I admire the way you look at things and understand different situations. Your thoughts, opinions and the way you express yourself make me want to know you even more. <b>I love the way your mind works, not just the way you look.</b> 😄</p>
 
-<b>The Way You Think</b>
+            <p class="sub-head"><b>Your Care and Concern for Others</b></p>
+            <p>The way you care about people and notice even the smallest things genuinely touches my heart. A simple question like “Have you eaten?” or “How are you / Are you okay?” can mean so much. <b>These little gestures show how beautiful your heart is.</b> 💗</p>
 
-I admire the way you look at things and understand different situations. Your thoughts, opinions and the way you express yourself make me want to know you even more. I love the way your mind works, not just the way you look.😄
+            <p class="sub-head"><b>Your Love for Your Roots and Village</b></p>
+            <p>I love how connected you are to your village, your roots and your traditions. No matter how far life takes you, never losing that connection is something I truly admire. <b>There’s something beautiful about a person who never forgets where they come from.</b></p>
 
-<b>Your Care and Concern for Others</b>
+            <p class="sub-head"><b>Your Favourite Question to Me 🤭</b></p>
+            <p>Whenever we meet: <b>“कुणाल गावला कधी जाणार आहेस रे?”</b> 😂♥️</p>
 
-The way you care about people and notice even the smallest things genuinely touches my heart. A simple question like “Have you eaten?” or “How are you/Are you okay?” can mean so much. These little gestures show how beautiful your heart is.💗
+            <p class="sub-head"><b>Your Simplicity</b></p>
+            <p>Your simplicity is one of the things I find most beautiful about you. <b>You don’t need anything extra to make yourself special; the way you naturally carry yourself is enough.</b></p>
 
-<b>Your Love for Your Roots and Village</b>
+            <p class="sub-head"><b>Your Respect for People</b></p>
+            <p>I have noticed, and even heard from your friends, how nicely you treat people and how much respect you give them. I really like this side of you, Dipali. It says a lot about the kind of person you are. ❤️</p>
 
-I love how connected you are to your village, your roots and your traditions. No matter how far life takes you, never losing that connection is something I truly admire. There’s something beautiful about a person who never forgets where they come from.
+            <p class="sub-head"><b>Your Family Values</b></p>
+            <p>Dipali, many times we have discussed family and village, and I noticed some of the things. <b>The love, respect and importance you give to family are qualities I genuinely admire.</b> I believe a beautiful life is built on understanding, respect and strong family values. These are the little things that make me see you as someone with whom I could build a happy home someday.</p>
 
-<b>Your Favourite Question to Me 🤭: Whenever we meet, कुणाल गावला कधी जाणार आहेस रे</b>😂♥️
+            <p class="sub-head"><b>Your Understanding and Maturity</b></p>
+            <p>I have noticed how thoughtfully you look at things and how you handle situations. I really like this side of you. The way you understand things makes me admire you even more, Dipali. ❤️</p>
 
-<b>Your Simplicity</b>
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
 
-Your simplicity is one of the things I find most beautiful about you. You don’t need anything extra to make yourself special; the way you naturally carry yourself is enough.
-
-*Your Respect for People*
-
-I have noticed, and even heard from your friends, how nicely you treat people and how much respect you give them. I really like this side of you, Dipali. It says a lot about the kind of person you are. ❤️
-
-<b>Your Family Values</b>
-
-Dipali, many times we have discussed regarding family and village and i noticed some of the things. The love, respect and importance you give to family are qualities I genuinely admire. I believe a beautiful life is built on understanding, respect and strong family values. These are the little things that make me see you as someone with whom I could build a happy home someday.
-
-<b>Your Understanding and Maturity</b>
-
-I have noticed how thoughtfully you look at things and how you handle situations. I really like this side of you. The way you understand things makes me admire you even more, Dipali. ❤️
-
-<b>Dipali, If I ever get the chance to call you my life partner, I would feel lucky not just because I got the girl I love, but because I got to share my entire life with a person I truly admire.</b>❤️
-          </p>
+            <p class="key-line"><b>Dipali, if I ever get the chance to call you my life partner, I would feel lucky not just because I got the girl I love, but because I got to share my entire life with a person I truly admire.</b> ❤️</p>
+          </div>
         </div>
       </div>
 
@@ -619,27 +782,31 @@ I have noticed how thoughtfully you look at things and how you handle situations
         <div class="slide-caption glass-card">
           <p class="chapter-label">Chapter X</p>
           <h2 class="chapter-title">Things I never had the courage to say</h2>
-          <p class="chapter-text">
-         
+          <div class="chapter-text">
+            <p>I don’t know exactly when it started, but somewhere along the way, <b>u became someone really special to me.</b></p>
 
-I don’t know exactly when it started, but somewhere along the way, u became someone really special to me.
+            <p>When I first met u, I never thought that one day u would mean so much to me. Slowly, as I started knowing u, I began noticing the little things about u. Your smile, your way of talking, your kindness, your nature, your little reactions, and even the smallest things you probably don’t realise I notice.</p>
 
-When I first met u, I never thought that one day u would mean so much to me. Slowly, as I started knowing u, I began noticing the little things about u. Your smile, your way of talking, your kindness, your nature, your little reactions, and even the smallest things you probably don’t realise I notice.
+            <p>Day by day, I started collecting these little things about you in my heart. And without even realising it, I started liking you more and more. Eventually, my feelings became so deep that sometimes even words don’t feel enough to explain them. 🥹</p>
 
-Day by day, I started collecting these little things about you in my heart. And without even realising it, I started liking you more and more. Eventually, my feelings became so deep that sometimes even words don’t feel enough to explain them.🥹
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
 
-Dipali, I really like you.♥️And today, I am saying this from the bottom of my heart. There are no games, no temporary feelings, and no hidden intentions behind these words. My feelings are genuine, my intentions are pure, and all I have for you is love and respect.
+            <p class="key-line"><b>Dipali, I really like you.</b> ♥️</p>
 
-I don’t know what the future holds for us, but if life gives me that chance, I would love to walk through every phase of life with you. I want to stand beside you, take care of you, make you smile, support you in your difficult days, and celebrate even the smallest happiness with you.
+            <p>And today, I am saying this from the bottom of my heart. <b>There are no games, no temporary feelings, and no hidden intentions behind these words. My feelings are genuine, my intentions are pure, and all I have for you is love and respect.</b></p>
 
-I promise to keep trying to do everything I can to make you happy, to understand you better, and to give you the love and care you deserve. I may not be perfect, and I may not always have the right words, but my efforts and feelings will always be genuine.
+            <p>I don’t know what the future holds for us, but if life gives me that chance, <b>I would love to walk through every phase of life with you.</b> I want to stand beside you, take care of you, make you smile, support you in your difficult days, and celebrate even the smallest happiness with you.</p>
 
-I don’t just want to be a part of your beautiful moments, I want to be there through the ordinary days too. Because for me, a lifetime of little moments with you would be more than enough.
+            <p>I promise to keep trying to do everything I can to make you happy, to understand you better, and to give you the love and care you deserve. I may not be perfect, and I may not always have the right words, but my efforts and feelings will always be genuine.</p>
 
-All I want you to know is that I like you more than I can explain, I care for you more than I can express, and if I ever get the chance, I would love to choose you, every single day.
+            <p>I don’t just want to be a part of your beautiful moments, I want to be there through the ordinary days too. Because for me, <b>a lifetime of little moments with you would be more than enough.</b></p>
 
-That’s all, Dipali. Nothing complicated. Just a heart full of genuine feelings for you. ❤️
-          </p>
+            <p>All I want you to know is that I like you more than I can explain, I care for you more than I can express, and <b>if I ever get the chance, I would love to choose you, every single day.</b></p>
+
+            <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+            <p>That’s all, Dipali. Nothing complicated. Just a heart full of genuine feelings for you. ❤️</p>
+          </div>
         </div>
       </div>
 
@@ -849,5 +1016,27 @@ That’s all, Dipali. Nothing complicated. Just a heart full of genuine feelings
   
   <!-- Main Application Script -->
   <script src="js/script-new.js"></script>
+
+  <!-- Reading helper: every time she changes chapter, start the new chapter from the top -->
+  <script>
+    (function () {
+      function resetScroll() {
+        setTimeout(function () {
+          document.querySelectorAll('#storySection .story-slide').forEach(function (s) { s.scrollTop = 0; });
+        }, 60);
+      }
+      ['prevBtn', 'nextBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', resetScroll);
+      });
+      var sc = document.getElementById('slidesContainer');
+      if (sc) {
+        sc.addEventListener('touchend', resetScroll, { passive: true });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') resetScroll();
+      });
+    })();
+  </script>
 </body>
 </html>
